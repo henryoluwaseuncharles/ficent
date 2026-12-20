@@ -1,0 +1,407 @@
+# PROJECT PROMPT: BUILD AN UBER-STYLE LAUNDRY MARKETPLACE FOR NIGERIA
+
+## Project Overview
+
+Build a modern, professional, mobile-first online laundry marketplace for Nigeria. The platform should work similarly to Uber, but instead of matching passengers with drivers, it matches customers who need laundry services with nearby, verified laundry businesses.
+
+The platform must support multiple independent laundry providers. Each provider manages their own laundry business, receives customer requests, accepts or rejects jobs, collects clothes directly from customers, washes and irons them, and delivers them back to the customer.
+
+The platform owner earns a commission from completed orders.
+
+The platform should be designed for an initial launch in Ogbomoso, Nigeria, with the ability to expand to other cities later.
+
+## 1. User Roles
+
+Create four distinct roles:
+
+### A. Customer
+Customers should be able to:
+- Register and log in using email or phone number.
+- Browse laundry services and nearby providers.
+- Enter their pickup and delivery addresses.
+- Save multiple addresses.
+- Select laundry services, including washing, ironing, dry cleaning, shoe cleaning and other services offered by each provider.
+- View prices, minimum order requirements, estimated turnaround time, ratings and provider availability.
+- Schedule immediate or future pickups.
+- Place an order and receive a unique order number.
+- Track order status in real time.
+- View the assigned laundry provider's profile and contact information.
+- Receive notifications when an order is accepted, collected, being processed, ready for delivery and completed.
+- Pay using supported payment methods or select cash on delivery when permitted.
+- View order history, receipts and previous orders.
+- Reorder previous services.
+- Rate and review providers after completed orders.
+- Contact support and report missing or damaged clothing.
+
+Allow guest browsing, but require authentication before placing an order.
+
+### B. Laundry Provider
+Create a dedicated provider dashboard where laundry businesses can:
+- Register their business and submit verification details.
+- Add business name, logo, photos, address, service areas and contact details.
+- Upload identity and business verification documents as required.
+- Set operating hours and pickup availability.
+- Set their own prices for each laundry service.
+- Set minimum order values, turnaround times and service restrictions.
+- Specify whether they can handle pickup and return delivery.
+- Set their service radius or supported neighborhoods.
+- Go online or offline to receive requests.
+- Receive new customer requests through real-time notifications.
+- Accept or reject requests within a configurable response window.
+- See customer addresses and pickup instructions only when appropriate for an accepted order.
+- View estimated earnings before accepting an order.
+- Update order statuses.
+- Record the number of clothing items collected and note special care instructions.
+- Upload collection and delivery evidence where appropriate.
+- View completed orders, cancellations, commissions, payouts and earnings reports.
+- Contact customers through approved in-platform communication.
+
+The laundry provider must be responsible for collecting the clothes, processing them and returning them to the customer. Do not require a separate delivery rider for the initial launch.
+
+### C. Administrator
+Create a secure administration dashboard with the ability to:
+- View and manage all customers, providers and orders.
+- Approve, reject, suspend or reactivate laundry providers.
+- Review provider verification documents.
+- Configure platform commissions and fees.
+- Configure service categories and optional promotions.
+- Monitor order activity and provider response times.
+- View revenue, completed orders, cancellations and refunds.
+- Manage disputes, complaints and damaged or missing clothing reports.
+- Suspend fraudulent accounts.
+- Manage service areas and supported cities.
+- Review customer and provider ratings.
+- Configure minimum order amounts and cancellation policies.
+- Manage payment and payout records.
+- Send announcements and notifications.
+- View audit logs of sensitive administrative actions.
+
+Administrative permissions must be enforced by the backend, not merely hidden in the interface.
+
+### D. Platform Support Staff
+Allow authorized support staff to view assigned complaints, communicate with customers and providers, and assist with disputes without giving them unrestricted administrator access.
+
+## 2. Uber-Style Laundry Matching System
+
+This is the core feature of the platform.
+
+When a customer places an order:
+
+1. Validate the customer's pickup address and selected services.
+2. Find approved laundry providers who are online, available and operating within the customer's location.
+3. Filter providers according to service availability, pickup capability, opening hours and order requirements.
+4. Rank eligible providers using estimated travel distance, availability, ratings and expected completion time.
+5. Send the request to eligible providers according to a configurable matching strategy.
+6. Allow providers to accept or reject the request.
+7. Assign the order to the first eligible provider who successfully accepts it, or use a controlled automatic matching strategy.
+8. Prevent multiple providers from accepting the same order.
+9. If the provider rejects or fails to respond, offer the request to another eligible provider.
+10. If no provider accepts, inform the customer and offer alternative pickup times or a refund when payment has already been captured.
+
+Use a configurable request expiration period, such as 60 seconds, rather than hard-coding it throughout the application.
+
+A provider must never be assigned an order outside their supported service area or for a service they do not offer.
+
+Do not invent provider availability or use fake live locations. If there are no real providers available, clearly show that no provider is currently available.
+
+## 3. Order Lifecycle and Tracking
+
+Implement a robust order state machine with these statuses:
+
+- Pending payment, where applicable
+- Searching for laundry provider
+- Provider assigned
+- Pickup scheduled
+- Provider travelling to pickup, if location tracking is enabled
+- Clothes collected
+- Received at laundry facility
+- Washing
+- Drying
+- Ironing or other processing
+- Quality inspection
+- Ready for delivery
+- Out for delivery
+- Delivered
+- Completed
+- Cancelled
+- Disputed
+- Refund pending
+- Refunded
+
+Only allow valid status transitions. Store timestamps for every status change and identify the user or provider who made the change.
+
+Customers must see an easy-to-understand progress timeline.
+
+Do not require continuous GPS tracking for the MVP. Start with status updates and pickup/delivery confirmation. Add live maps and GPS tracking later when genuine device location permissions and location updates are implemented.
+
+## 4. Pickup and Return Delivery
+
+The selected laundry provider handles both collection and return delivery.
+
+Before collection, the provider should:
+- Confirm the appointment.
+- Contact the customer if necessary.
+- Verify the pickup address.
+- Count and record clothing items.
+- Record special instructions and visible pre-existing damage where relevant.
+- Confirm the handover.
+
+During return delivery, the provider should:
+- Mark the order as ready.
+- Agree on a return delivery window.
+- Notify the customer.
+- Mark the order as delivered after successful handover.
+- Obtain a delivery confirmation or optional customer PIN.
+
+Allow the administrator to configure cancellation rules, late deliveries and dispute procedures.
+
+A separate rider marketplace may be added in a future version, but it is not part of the initial required workflow.
+
+## 5. Pricing and Commission
+
+Support flexible pricing.
+
+Providers may charge per item, per kilogram, per package or through predefined service bundles.
+
+Calculate the order total using:
+- Selected laundry services.
+- Quantity or weight.
+- Optional add-ons.
+- Pickup and delivery fees.
+- Discounts and promotional codes.
+- Applicable taxes or charges, when configured.
+- Platform commission.
+
+Display a clear price breakdown before the customer confirms the order.
+
+Example:
+- Laundry service subtotal: ₦5,000
+- Platform commission: 20% of the agreed commissionable subtotal
+- Provider's share before their operating expenses: ₦4,000
+- Platform commission: ₦1,000
+
+This is an example calculation, not a fixed platform price. Actual fees must be configurable.
+
+Calculate commissions on the backend. Never trust totals or commission amounts submitted directly by the client.
+
+Keep separate records for customer payments, provider earnings, platform commissions, refunds and payouts.
+
+Do not describe a provider's earnings as paid until the payment or payout has actually been confirmed.
+
+## 6. Payments
+
+Design the application to support a suitable Nigerian payment gateway such as Paystack, subject to account approval and integration requirements.
+
+Support:
+- Online payment where enabled.
+- Cash on delivery where permitted.
+- Payment status tracking.
+- Verified payment webhooks.
+- Idempotent payment processing to prevent duplicate charges or orders.
+- Refund records.
+- Provider earnings and payout tracking.
+- Platform commission reconciliation.
+
+Never expose payment secret keys in frontend code.
+
+Do not mark an order as paid merely because the customer returns to a success page. Verify the payment server-side.
+
+If payment gateway credentials are not available, implement a clearly labelled test mode and do not simulate real successful transactions.
+
+## 7. Technology Stack
+
+Use the following stack unless there is a strong technical reason to recommend an alternative:
+
+- Frontend: React, TypeScript and Vite.
+- Styling: Tailwind CSS and a consistent component library.
+- Backend: Supabase.
+- Authentication: Supabase Auth.
+- Database: Supabase Postgres.
+- Live updates: Supabase Realtime.
+- Server-side logic: Supabase Edge Functions and/or Postgres database functions (RPC) for secure transactional operations; use a secure backend service where appropriate.
+- File storage: Supabase Storage (for provider documents, photos, and evidence).
+- Maps: Leaflet with OpenStreetMap, or another appropriately configured mapping provider.
+- Deployment: Vercel for the frontend and Supabase for backend services.
+
+Structure the application so that it can scale without putting privileged business logic in the browser.
+
+Design Postgres tables, indexes, and queries around provider discovery, service areas, order statuses, provider availability and customer order history.
+
+For location-based provider discovery, do not rely on unsupported arbitrary geographic radius queries on the client. Use PostGIS, geohashes, or a server-side location search strategy.
+
+## 8. Database Design
+
+Create an appropriate database structure for:
+
+- users
+- customerProfiles
+- providerProfiles
+- providerServices
+- providerServiceAreas
+- providerAvailability
+- addresses
+- orders
+- orderItems
+- orderStatusHistory
+- providerRequests
+- payments
+- refunds
+- commissions
+- payouts
+- reviews
+- notifications
+- disputes
+- promotions
+- supportTickets
+- adminAuditLogs
+- platformSettings
+
+Each order should include:
+- Unique order ID.
+- Customer ID.
+- Assigned provider ID.
+- Pickup and delivery addresses.
+- Service items and quantities.
+- Item count or recorded weight, where applicable.
+- Price breakdown.
+- Commission calculation.
+- Payment status.
+- Current order status.
+- Pickup and return delivery schedules.
+- Customer instructions.
+- Status timestamps.
+- Cancellation and dispute details.
+
+Use server-generated timestamps and secure identifiers. Avoid exposing unnecessary personal information to other customers or providers.
+
+## 9. Security Requirements
+
+Implement:
+- Authentication and role-based authorization.
+- Strict Postgres Row Level Security (RLS) policies.
+- Server-side validation of all order, price, commission and payment operations.
+- Protection against unauthorized order access.
+- Protection against duplicate provider acceptance.
+- Rate limits on sensitive endpoints.
+- Secure handling of identity documents.
+- Server-side verification of payment webhooks.
+- Audit logs for administrator actions.
+- Appropriate protection of customer addresses and contact information.
+- Consent-based location access.
+- Account suspension and provider verification controls.
+
+Customers may access only their own orders and private information. Providers may access only the information required to fulfil their assigned orders and manage their own business.
+
+Do not store payment card details.
+
+## 10. Notifications
+
+Implement in-app notifications and, where configured, email, SMS, WhatsApp or push notifications.
+
+Notify customers about:
+- Order confirmation.
+- Provider acceptance.
+- Pickup scheduling.
+- Clothes collected.
+- Processing progress.
+- Ready-for-delivery status.
+- Delivery confirmation.
+- Payment and refund updates.
+- Cancellation or disputes.
+
+Notify providers about:
+- New nearby requests.
+- Request expiration.
+- Upcoming pickups.
+- Customer cancellations.
+- New reviews.
+- Earnings and payout updates.
+
+Notifications must be generated from real backend events. Do not show success messages for notifications that were never sent.
+
+## 11. User Interface and Branding
+
+Create a polished, modern, trustworthy Nigerian service marketplace.
+
+Design requirements:
+- Mobile-first responsive layout.
+- Clean typography and clear spacing.
+- Professional laundry photography.
+- Consistent visual identity.
+- Easy-to-read prices in Nigerian naira (₦).
+- Fast loading and minimal unnecessary animations.
+- Accessible forms and buttons.
+- Clear loading, empty, error and success states.
+
+Customer navigation:
+Home, Find Laundry, My Orders, Addresses, Notifications and Profile.
+
+Provider navigation:
+Dashboard, Incoming Requests, Active Orders, Services, Availability, Earnings and Profile.
+
+Admin navigation:
+Overview, Orders, Customers, Providers, Payments, Disputes, Reports and Settings.
+
+Build a landing page that explains how the marketplace works, highlights available services, shows verified providers when real data exists, and provides a prominent booking button.
+
+Do not use fake testimonials, fake provider counts, fabricated reviews or misleading availability indicators.
+
+## 12. MVP Launch Requirements
+
+Prioritize a functional MVP before building every advanced feature.
+
+Phase 1:
+- Customer registration and booking.
+- Provider registration and approval.
+- Provider service listings and prices.
+- Nearby provider discovery.
+- Request acceptance and rejection.
+- Pickup and return delivery handled by the same provider.
+- Order status tracking.
+- Admin dashboard.
+- Commission calculation.
+- Basic notifications.
+- Secure database rules.
+
+Phase 2:
+- Payment gateway integration.
+- Ratings and reviews.
+- Refunds and dispute management.
+- Promotions and referral codes.
+- Better provider matching.
+- Customer loyalty features.
+
+Phase 3:
+- Optional dedicated rider network.
+- Live GPS tracking.
+- Provider subscriptions.
+- Advanced analytics.
+- Expansion into additional Nigerian cities.
+- Dedicated Android application, if justified by demand.
+
+## 13. Development Instructions
+
+First inspect the existing project and preserve any working functionality.
+
+Do not merely generate a static design or a collection of disconnected dashboard pages.
+
+Implement functional authentication, database models, provider matching, order state transitions, authorization, and error handling.
+
+Build the application incrementally. Start with the database and authentication, then implement the customer booking flow, provider acceptance flow, order lifecycle, and admin controls.
+
+Provide setup instructions, Supabase configuration instructions, environment variable examples, required Postgres indexes/migrations, RLS policies, deployment instructions and a testing checklist.
+
+Include test cases for:
+- Two providers attempting to accept the same request.
+- No providers available.
+- Provider outside the customer's service area.
+- Payment failure.
+- Duplicate payment webhooks.
+- Cancellation after acceptance.
+- Unauthorized order access.
+- Failed pickup or delivery.
+- Refund and dispute workflows.
+
+Use real Supabase services when configured. Clearly identify any feature that remains a prototype or requires external credentials.
+
+The final result should be a working, secure, extensible Uber-style laundry marketplace for Nigeria where customers can book nearby laundry providers and each provider handles the customer's pickup, washing and return delivery.
