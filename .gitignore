@@ -22,5 +22,8 @@ dist-ssr
 .idea
 .DS_Store
 
+# TypeScript build info
+*.tsbuildinfo
+
 # Supabase
 .supabase

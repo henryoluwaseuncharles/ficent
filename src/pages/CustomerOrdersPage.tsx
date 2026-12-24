@@ -42,7 +42,7 @@ export function CustomerOrdersPage() {
               <Link key={o.id} to={`/orders/${o.id}`} className="flex items-center justify-between gap-4 py-4 hover:bg-slate-50/60 -mx-2 px-2 rounded-lg">
                 <div>
                   <div className="font-medium text-slate-900">{o.order_number}</div>
-                  <div className="mt-1 text-sm text-slate-500">{new Date(o.created_at).toLocaleString()} · {o.payment_method.replaceAll("_", " ")}</div>
+                  <div className="mt-1 text-sm text-slate-500">{new Date(o.created_at).toLocaleString()} · {o.payment_method.replace(/_/g, " ")}</div>
                 </div>
                 <div className="text-right">
                   <div className="text-sm font-semibold text-slate-900">₦{Number(o.total).toLocaleString()}</div>

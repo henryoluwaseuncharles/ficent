@@ -35,6 +35,7 @@ Uber-style laundry marketplace for Ogbomoso, Nigeria. Customers book nearby veri
      VITE_PAYSTACK_PUBLIC_KEY=pk_test_xxx
      VITE_DEFAULT_CITY=Ogbomoso
      ```
+   - In Supabase Dashboard, enable **Realtime** for `orders` (and optionally `notifications`) tables if you want live status updates.
 
 3. **Apply database migrations (in order)**
    - Run `supabase/migrations/0001_init.sql` in Supabase SQL Editor.

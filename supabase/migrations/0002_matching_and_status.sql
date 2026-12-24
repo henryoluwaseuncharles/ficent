@@ -125,8 +125,10 @@ declare
 begin
   if v_actor is null then raise exception 'Not authenticated'; end if;
 
-  select * into v_provider from public.provider_profiles
-  where user_id = v_actor and status = 'approved' and is_suspended = false;
+  select pp.* into v_provider
+  from public.provider_profiles pp
+  join public.profiles pr on pr.id = pp.user_id
+  where pp.user_id = v_actor and pp.status = 'approved' and pr.is_suspended = false;
   if not found then raise exception 'Approved provider profile not found'; end if;
 
   select * into v_req from public.provider_requests where id = p_request_id for update;

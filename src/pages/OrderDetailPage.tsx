@@ -93,7 +93,7 @@ export function OrderDetailPage() {
               <div className="flex justify-between"><dt className="text-slate-500">Delivery fee</dt><dd>₦{Number(order.delivery_fee).toLocaleString()}</dd></div>
               <div className="flex justify-between"><dt className="text-slate-500">Discount</dt><dd>-₦{Number(order.discount).toLocaleString()}</dd></div>
               <div className="flex justify-between border-t border-slate-100 pt-2 font-semibold"><dt>Total</dt><dd>₦{Number(order.total).toLocaleString()}</dd></div>
-              <div className="flex justify-between"><dt className="text-slate-500">Payment</dt><dd>{order.payment_method.replaceAll("_", " ")} / {order.payment_status}</dd></div>
+              <div className="flex justify-between"><dt className="text-slate-500">Payment</dt><dd>{order.payment_method.replace(/_/g, " ")} / {order.payment_status}</dd></div>
             </dl>
           </div>
 
